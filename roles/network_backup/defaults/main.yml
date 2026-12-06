@@ -1,0 +1,5 @@
+
+---
+network_backup_directory: "{{ playbook_dir }}/../backups"
+network_backup_command: "show running-config"
+network_backup_file_extension: "cfg"

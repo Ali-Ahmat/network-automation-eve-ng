@@ -1,0 +1,23 @@
+
+---
+- name: Create local backup directory
+  ansible.builtin.file:
+    path: "{{ network_backup_directory }}"
+    state: directory
+    mode: "0700"
+  delegate_to: localhost
+  run_once: true
+
+- name: Retrieve running configuration
+  arista.eos.eos_command:
+    commands:
+      - "{{ network_backup_command }}"
+  register: running_config
+  no_log: true
+
+- name: Save configuration to Ansible controller
+  ansible.builtin.copy:
+    content: "{{ running_config.stdout[0] }}"
+    dest: "{{ network_backup_directory }}/{{ inventory_hostname }}.{{ network_backup_file_extension }}"
+    mode: "0600"
+  delegate_to: localhost

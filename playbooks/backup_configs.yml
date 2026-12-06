@@ -1,0 +1,7 @@
+---
+- name: Backup Arista EOS configurations
+  hosts: arista
+  gather_facts: false
+
+  roles:
+    - network_backup
