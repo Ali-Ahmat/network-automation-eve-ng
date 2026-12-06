@@ -1,0 +1,6 @@
+router ospf {{ ospf_process_id }}
+   router-id {{ ospf_router_id }}
+
+interface Ethernet2
+   ip ospf area {{ ospf_area }}
+   ip ospf network {{ ospf_network_type }}

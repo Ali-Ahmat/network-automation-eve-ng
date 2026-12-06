@@ -1,0 +1,7 @@
+---
+- name: Deploy OSPF on DC-Core and Remote-Site
+  hosts: DC-CORE,REMOTE-SITE
+  gather_facts: false
+
+  roles:
+    - ospf

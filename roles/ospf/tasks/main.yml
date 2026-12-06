@@ -1,0 +1,4 @@
+---
+- name: Deploy OSPF configuration
+  arista.eos.eos_config:
+    src: ospf.j2

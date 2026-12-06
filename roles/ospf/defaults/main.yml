@@ -1,0 +1,4 @@
+---
+ospf_process_id: 100
+ospf_area: 0.0.0.0
+ospf_network_type: point-to-point
