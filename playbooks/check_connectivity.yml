@@ -1,0 +1,17 @@
+---
+- name: Verify Arista Network Devices
+  hosts: arista
+  gather_facts: false
+
+  tasks:
+    - name: Check device connectivity
+      arista.eos.eos_command:
+        commands:
+          - show hostname
+          - show version
+          - show ip interface brief
+      register: device_output
+
+    - name: Display device information
+      ansible.builtin.debug:
+        var: device_output.stdout_lines

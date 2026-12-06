@@ -1,0 +1,7 @@
+vault_pass
+vault_pass.txt
+*.log
+*.retry
+*.pem
+*.key
+inventory/group_vars/arista.yml
